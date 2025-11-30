@@ -109,6 +109,9 @@
 #include "modules/DropzoneModule.h"
 #endif
 
+#include "modules/CQResponderModule.h"
+
+
 /**
  * Create module instances here.  If you are adding a new module, you must 'new' it here (or somewhere else)
  */
@@ -305,7 +308,12 @@ void setupModules()
     if (moduleConfig.has_range_test && moduleConfig.range_test.enabled)
         new RangeTestModule();
 #endif
-    // NOTE! This module must be added LAST because it likes to check for replies from other modules and avoid sending extra
+
+#if !MESHTASTIC_EXCLUDE_CQRESPONDER
+    cqResponder = new CQResponderModule();
+#endif
+
+// NOTE! This module must be added LAST because it likes to check for replies from other modules and avoid sending extra
     // acks
     routingModule = new RoutingModule();
 }
